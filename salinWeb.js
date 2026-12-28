@@ -1,0 +1,1 @@
+(()=>{const u=[...new Set([location.href,...performance.getEntriesByType('resource').map(e=>e.name).filter(x=>/\.(js|html?)$/i.test(x.split(/[?#]/)[0]))])];const c='curl -Ls '+u.map(e=>`-o ${(new URL(e).pathname.split('/').pop()||'index.html').replace(/^(?!.*\.(js|html?)$)(.+)$/i,'$2.html')} ${e}`).join(' ');navigator.clipboard.writeText(c).catch(()=>prompt('Salin:',c))})()
